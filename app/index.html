@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="robots" content="noindex, nofollow, noarchive">
+ <meta name="theme-color" content="#000000">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ <meta name="apple-mobile-web-app-title" content="Between Us">
+ <meta name="description" content="Between Us, the try-it copy.">
+ <title>Between Us</title>
+ <link rel="manifest" href="./manifest.json">
+ <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+ <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./style.css">
+ <script>if("serviceWorker"in navigator&&window.top===window)addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){})})</script>
+ <script type="module" src="./app.js"></script>
+</head>
+<body>
+ <div id="app" class="covering">
+  <section id="cover-view" class="cover-view" aria-label="Between Us"><button type="button" id="cover" class="cover-card" aria-label="Between Us. Tap the card to begin"><span>between<br><em>us</em></span></button><p class="cover-hint quiet" aria-hidden="true">Tap the card</p></section>
+  <header class="app-header"><span class="wordmark"><svg class="mark" viewBox="0 0 240 240" aria-hidden="true"><g fill="#000" stroke="currentColor" stroke-width="15" stroke-linejoin="round"><rect x="30" y="24" width="132" height="188" rx="16" transform="rotate(-11 96 118)"></rect><rect x="78" y="28" width="132" height="188" rx="16" transform="rotate(11 144 122)"></rect></g></svg><span class="wordmark-text">between <em>us</em></span></span><button class="icon-button" id="menu-button" aria-label="Open menu">···</button></header>
+  <main id="setup-view" class="setup-view">
+   <form id="setup-form">
+    <div class="setup-step" id="step-players">
+    <div class="intro"><h1>Talk. Play. Mystery.</h1><p>Choose your company. Set the clock.</p></div>
+    <section class="setup-section"><div class="section-line"><h2>Who’s playing?</h2><div class="segmented" id="player-count" aria-label="Number of players"><button type="button" data-count="2" aria-pressed="true">2</button><button type="button" data-count="3" aria-pressed="false">3</button><button type="button" data-count="4" aria-pressed="false">4</button><button type="button" data-count="5" aria-pressed="false">5</button><button type="button" data-count="6" aria-pressed="false">6</button></div></div><div class="names" id="player-names"></div></section>
+    <section class="setup-section"><div class="section-line"><h2>Time to answer</h2><span class="quiet" id="time-hint">Starts when you’re ready</span></div><div class="time-options" id="time-options"><button type="button" data-seconds="0">Untimed</button><button type="button" data-seconds="30">30 sec</button><button type="button" data-seconds="60">1 min</button><button type="button" data-seconds="120">2 min</button><button type="button" data-seconds="180">3 min</button><button type="button" data-seconds="custom">Custom</button></div><label class="custom-time" id="custom-time" hidden>Minutes <input type="number" id="custom-minutes" min="0" max="30" step="0.25" value="3" inputmode="decimal"></label></section>
+    <details class="more-options"><summary>More options</summary><div class="option-row"><label for="reader-option">One reader<small>One person keeps the phone and reads every card</small></label><input type="checkbox" id="reader-option" class="switch" role="switch"></div><div class="option-row"><label for="guess-option">Guess my answer<small>The asker says a guess out loud before you answer</small></label><input type="checkbox" id="guess-option" class="switch" role="switch"></div><div class="option-row"><label for="chime-option">Timer sound<small>A sound plays when time is up, until you stop it</small></label><input type="checkbox" id="chime-option" class="switch" role="switch"></div><div class="option-row"><label for="large-option">Larger lettering</label><input type="checkbox" id="large-option" class="switch" role="switch"></div></details>
+    </div>
+    <div class="setup-step" id="step-cards" hidden>
+    <div class="intro"><h1>Choose your game.</h1><p>Tap one kind or several.</p></div>
+    <div class="categories list" id="categories"></div>
+    </div>
+    <p id="setup-error" class="form-error" role="alert" hidden></p>
+   </form>
+   <footer class="app-footer" id="setup-footer"><button type="button" class="primary" id="to-cards">Choose your game</button><button type="submit" form="setup-form" class="primary" id="begin" hidden>Begin</button><button type="button" class="text-button" id="to-players" hidden>Back</button><button class="text-button" id="resume" hidden>Resume your game</button><div class="footer-links"><button class="text-button" id="join">Join a game</button><button class="offline-status text-button" id="offline-status" hidden></button></div></footer>
+  </main>
+  <section id="game-view" class="game-view" aria-label="Current card" hidden>
+   <div class="turn-info"><p id="turn-label"></p><p id="category-label" class="quiet"></p></div>
+   <div id="card-area" class="card-area"><div id="deck" class="deck" aria-hidden="true"></div><div id="question-face" class="question-face" hidden><p id="question" class="question" aria-live="polite"></p></div></div>
+   <div class="timer-area"><button id="timer" class="timer" aria-label="Pause timer" hidden></button><button id="undo" class="undo text-button" aria-label="Undo. Go back to the last card" hidden>Undo</button><p id="game-notice" class="quiet" role="status"></p></div>
+   <p id="guess-label" class="guess-label" hidden></p>
+  </section>
+  <footer class="app-footer" id="game-footer" hidden><button class="primary" id="primary">Draw a card</button><div class="footer-links"><button class="pass text-button" id="pass">Pass this question</button><button class="pass text-button" id="deeper-link" hidden>Go a little deeper</button></div><button class="text-button" id="leave">Leave this game</button></footer>
+  <section id="classic-view" class="classic-view" aria-label="Arcade &amp; classic games" hidden>
+   <div class="game-view">
+    <div class="turn-info"><p id="classic-turn" aria-live="polite"></p><div class="cg-nameline"><p id="classic-name" class="quiet"></p><div id="cg-level" class="cg-level" role="group" aria-label="Computer level" hidden><button type="button" data-level="1" aria-label="Level 1">1</button><button type="button" data-level="2" aria-label="Level 2">2</button><button type="button" data-level="3" aria-label="Level 3">3</button></div></div></div>
+    <div id="classic-stage" class="classic-stage"><div id="classic-board" class="classic-board"></div><p id="classic-caption" class="classic-caption quiet"></p></div>
+    <div class="timer-area"><p id="classic-score" class="classic-score quiet"></p></div>
+   </div>
+   <div id="ball-stage" class="ball-stage" hidden><div class="ball-court"><canvas id="ball-canvas" role="img" aria-label="Tennis court"></canvas><div id="ball-over" class="ball-over" hidden><p id="ball-result" role="status"></p><button type="button" class="primary" id="ball-again">Play again</button></div></div><div id="ball-slider" class="ball-slider" role="slider" tabindex="0" aria-label="Your paddle. Drag from side to side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ball-track"></span><span class="ball-knob"></span></div><div id="ball-speed" class="ball-speed" role="group" aria-label="Ball speed"><button type="button" data-speed="1" aria-label="Ball speed 1">1</button><button type="button" data-speed="2" aria-label="Ball speed 2">2</button><button type="button" data-speed="3" aria-label="Ball speed 3">3</button><button type="button" data-speed="4" aria-label="Ball speed 4">4</button><button type="button" id="ball-restart" class="ball-restart">Start over</button></div></div>
+   <div id="puck-stage" class="ball-stage puck-stage" hidden><div class="ball-court"><canvas id="puck-canvas" role="img" aria-label="Air hockey table. Move your mallet with a finger in your own half"></canvas><div id="puck-over" class="ball-over" hidden><p id="puck-result" role="status"></p><button type="button" class="primary" id="puck-again">Play again</button></div></div><div id="puck-foot" class="ball-speed puck-foot" role="group" aria-label="First to 7 goals wins"><button type="button" id="puck-restart" class="ball-restart">Start over</button></div></div>
+   <div id="arc-stage" class="ball-stage arc-stage" hidden><div class="ball-court"><canvas id="arc-canvas" role="img" aria-label="Arcade game"></canvas><div id="arc-over" class="ball-over arc-over" hidden><div id="arc-result" role="status"></div><button type="button" class="primary" id="arc-again">Play again</button></div></div><div id="arc-slider" class="ball-slider" role="slider" tabindex="0" aria-label="Move left and right. Drag from side to side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ball-track"></span><span class="ball-knob"></span></div><div class="arc-fire" hidden><button type="button" id="arc-fire">Fire</button></div><div id="arc-levels" class="ball-speed arc-levels" role="group" aria-label="Level"><button type="button" data-level="1" aria-label="Level 1">1</button><button type="button" data-level="2" aria-label="Level 2">2</button><button type="button" data-level="3" aria-label="Level 3">3</button><button type="button" data-level="4" aria-label="Level 4">4</button><button type="button" id="arc-restart" class="ball-restart">Start over</button></div></div>
+   <footer class="app-footer" id="classic-footer"><button class="primary resting" id="classic-primary">New round</button><div class="footer-links"><button class="pass text-button" id="classic-rules">Rules</button><button class="pass text-button" id="classic-others">Other games</button><button class="pass text-button" id="classic-leave">Leave</button></div></footer>
+  </section>
+  <section id="mystery-view" class="mystery-view" aria-label="Mystery for two" hidden></section>
+  <section id="brain-view" class="brain-view" aria-label="Brain gym" hidden></section>
+ </div>
+ <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-heading"><h2 id="sheet-title"></h2><button id="sheet-close" class="icon-button" aria-label="Close menu">×</button></div><div id="sheet-content"></div></dialog>
+ <div id="toast" class="toast" role="status" hidden></div>
+ <noscript>This game needs JavaScript enabled to draw cards.</noscript>
+</body>
+</html>

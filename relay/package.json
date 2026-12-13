@@ -1,0 +1,16 @@
+{
+  "name": "between-us-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The small relay that lets two or more phones share one game of Between Us.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/relay.test.mjs",
+    "serve": "node test/serve.mjs",
+    "e2e": "python test/e2e.py"
+  },
+  "devDependencies": {
+    "miniflare": "^4.20260730.0"
+  }
+}

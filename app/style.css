@@ -1,0 +1,451 @@
+:root{color-scheme:dark;--black:#000;--white:#f7f6f3;--muted:#aaa;--line:#323232;--surface:#141414;--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-family:var(--sans);background:var(--black);color:var(--white)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0}button,input,select,textarea{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #ddd;outline-offset:4px}button{touch-action:manipulation}button:hover:not(:disabled){filter:brightness(1.18)}[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(26px,6.9vw,34px);letter-spacing:-.6px}h2{font-size:22px}input,textarea,select{font-size:16px}input,textarea{border:1px solid var(--line);border-radius:9px;background:#111;color:var(--white);padding:11px 12px;min-width:0}input:hover,textarea:hover{border-color:#777}input:focus,textarea:focus{border-color:#aaa}small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
+#app{width:100%;max-width:520px;height:100svh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.app-header{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:17px 24px 8px 28px;min-height:65px}.wordmark{display:inline-flex;align-items:center;gap:9px;font:400 25px/1.2 var(--serif);letter-spacing:-.65px}.wordmark .mark{flex:none;width:25px;height:25px;color:#fff}
+/* The two cards: the front card is filled with the colour behind the icon, so that it covers the back card. */
+.mark g,.lock-icon g{fill:var(--mark-bg,#000)}
+#sheet-title .mark{width:.92em;height:.92em;margin-right:.34em;vertical-align:-.12em;color:#fff;--mark-bg:#151515}
+/* A short list of steps in a pop up, one bullet for each way. */
+.steps{margin-top:0;padding-left:20px}.steps li{margin:0 0 9px}.steps strong{font-weight:600;color:var(--white)}.icon-button{display:flex;justify-content:center;align-items:center;border:0;background:none;min-width:44px;min-height:44px;border-radius:50%;font-size:29px;line-height:1}.icon-button:hover{background:#202020}.text-button{border:0;background:none;padding:8px 4px;min-height:36px;font-size:13px;color:var(--muted)}.text-button:hover{color:#fff}.quiet{color:var(--muted);font-size:12px;line-height:1.5}.intro{margin-bottom:24px}.intro p{color:var(--muted);font-size:14px;margin-top:9px}.setup-view{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 28px 0;scrollbar-width:thin}.setup-section{margin-bottom:21px}.section-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.section-line h2{font-size:21px}.section-line .quiet{font-size:11px}.section-line .text-button{font-size:12px;white-space:nowrap}.segmented{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}.segmented button{min-width:40px;height:36px;border:0;background:transparent;font-size:14px}.segmented button[aria-pressed=true]{background:var(--white);color:#111}.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}.names input{width:100%;height:43px}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.category-choice{position:relative;border:1px solid var(--line);border-radius:10px;background:#080808;min-height:55px;padding:8px 4px;font:400 18px/1.15 var(--serif)}.category-choice[aria-pressed=true]{border-color:#999;background:#1a1a1a}.category-choice[aria-pressed=true]:after{content:"";position:absolute;right:7px;top:6px;width:6px;height:3px;border-left:1px solid #ddd;border-bottom:1px solid #ddd;transform:rotate(-45deg)}.time-options{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.time-options button{font-size:12px;min-height:40px;border:1px solid transparent;border-radius:8px;background:#111;padding:6px 2px;white-space:nowrap}.time-options button[aria-pressed=true]{border-color:#aaa;background:#252525}.custom-time{margin-top:10px;display:flex;gap:15px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--muted)}.custom-time input{width:100px}.more-options{color:var(--muted);font-size:13px;margin:4px 0 15px}.more-options summary{padding:9px 0;cursor:pointer}.option-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;min-height:50px;border-bottom:1px solid var(--line);color:var(--white);font-size:15px}.option-row label{flex:1}.switch{appearance:none;flex:0 0 42px;width:42px;height:26px;border:0;border-radius:20px;background:#3c3c3c;padding:3px;cursor:pointer;margin:0}.switch:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#aaa;transition:transform .15s}.switch:checked{background:#eee}.switch:checked:before{background:#111;transform:translateX(16px)}.form-error{font-size:14px;color:#ffc2b9;line-height:1.5;margin-bottom:12px}
+.app-footer{flex-shrink:0;display:flex;align-items:center;flex-direction:column;gap:5px;padding:12px 28px 14px}.primary{display:flex;align-items:center;justify-content:center;width:min(260px,100%);min-height:54px;padding:12px 20px;border:1px solid #555;border-radius:30px;background:#111;font-size:15px;letter-spacing:.2px}.primary:hover{background:#202020;border-color:#999}.offline-status{font-size:11px;min-height:27px;padding:5px 0}.pass{min-height:40px;font-size:12px}.game-view{min-height:0;flex:1;display:flex;flex-direction:column;padding:15px 25px 0}.turn-info{flex-shrink:0;text-align:center;min-height:46px}.turn-info>p:first-child{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.turn-info .quiet{margin-top:4px}.guess-label{font-size:12px;color:#bfbfbf;line-height:1.45;margin-top:8px}.card-area{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate}.question-face{position:absolute;inset:15px 5px;display:flex;align-items:center;justify-content:center}.question{font:400 36px/1.28 var(--serif);letter-spacing:-.55px;text-align:center;text-wrap:pretty;overflow-wrap:anywhere}.word{display:inline-block}.deck{position:absolute;inset:0}.deck-card{position:absolute;left:calc(50% - 74px);top:calc(50% - 105px);width:148px;height:210px;border:1px solid #747474;border-radius:12px;background:linear-gradient(145deg,#1c1c1c,#090909 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #0009}.deck-card:before{content:"";position:absolute;inset:9px;border:1px solid #454545;border-radius:6px}.deck-card span{font:400 26px/1.12 var(--serif);text-align:center;color:#ddd;letter-spacing:-.4px}.deck-card em{font-size:32px}.timer-area{flex-shrink:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.timer{border:1px solid #373737;border-radius:24px;padding:8px 17px;background:#0e0e0e;color:#ddd;min-height:40px;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.8px}.timer.done{color:#d2d2d2;border-color:#727272}.timer.paused{color:#aaa}.timer-area>p{text-align:center}
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-height:calc(100dvh - 30px);border:1px solid #353535;border-bottom:0;border-radius:26px 26px 0 0;background:#151515;color:var(--white);padding:16px 24px max(28px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}.sheet::backdrop{background:#000b;backdrop-filter:blur(3px)}.sheet-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.sheet-heading h2{font-size:27px}.menu-action{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;min-height:54px;text-align:left;border:0;border-bottom:1px solid #303030;background:none;padding:12px 0;font-size:16px}.menu-action span+span{font-size:12px;color:#aaa}@media (hover:hover){.menu-action:hover{background:#222}}.sheet p.copy{font-size:15px;line-height:1.6;color:#c4c4c4;margin:12px 0 20px}.sheet p.copy strong{color:#eee;font-weight:500}.sheet .stack{display:flex;flex-direction:column;gap:12px}.sheet label.field{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#ccc;margin:15px 0}.sheet textarea{resize:vertical;min-height:96px;line-height:1.5;width:100%}.sheet select{background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:11px 12px;appearance:auto}.sheet .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.sheet .actions button{border:1px solid #555;border-radius:24px;padding:11px 21px;background:#222;min-height:44px;font-size:14px}.sheet .actions .affirm{background:#eee;color:#111}.sheet .card-list{display:flex;flex-direction:column}.library-card{border:0;border-top:1px solid #333;background:transparent;padding:18px 0;text-align:left;width:100%;font:400 22px/1.35 var(--serif)}.library-card small{font:400 11px/1.5 var(--sans);margin-bottom:7px}.sheet .count{font-size:12px;color:#aaa}.toast{position:fixed;bottom:calc(115px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:#252525;color:#fff;border:1px solid #555;border-radius:12px;padding:12px 18px;font-size:14px;line-height:1.4;max-width:calc(100% - 40px);text-align:center;box-shadow:0 10px 40px #0008}
+@media(min-width:700px){body{background:#080808}#app{background:#000;border-inline:1px solid #1b1b1b}.app-header{padding-top:25px}.setup-view{padding-top:24px}.setup-section{margin-bottom:25px}.intro{margin-bottom:28px}.categories{gap:10px}.category-choice{min-height:62px}}
+@media(max-height:700px){.app-header{min-height:54px;padding-top:8px}.setup-view{padding-top:4px}.intro{margin-bottom:15px}.intro p{margin-top:6px}.setup-section{margin-bottom:14px}.section-line{margin-bottom:8px}.app-footer{padding-block:7px}.category-choice{min-height:47px}.game-view{padding-top:7px}.question-face{inset-block:7px}}
+@media(max-height:570px){.app-header{min-height:46px;padding-block:3px}.game-view{padding-top:3px}.app-footer{padding-block:4px;gap:0}.primary{min-height:46px}.pass{min-height:34px}.deck-card{width:112px;height:160px;left:calc(50% - 56px);top:calc(50% - 80px)}.deck-card span{font-size:22px}.deck-card em{font-size:25px}.timer-area{min-height:35px}.timer{min-height:32px;padding:5px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Owner refinement: use the phone's height and make selection unmistakable. */
+.setup-view form{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-bottom:4px}
+.setup-view .intro,.setup-view .setup-section,.setup-view .more-options{margin-block:0}
+.setup-view .names input{height:48px}
+.category-choice{min-height:66px;font-size:20px}
+.category-choice[aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.category-choice[aria-pressed=true]:after{display:none}
+.time-options button{min-height:46px}
+.primary:hover:not(:disabled),.primary:active:not(:disabled){background:#fff;color:#000;border-color:#fff;filter:none}
+@media(max-height:700px){.setup-view form{gap:15px}.category-choice{min-height:55px;font-size:18px}.setup-view .names input{height:43px}.time-options button{min-height:40px}}
+
+/* Owner refinement: Next card is small and quiet so a stray thumb does not advance the game. Undo rests where the timer sits. */
+.primary.next{position:relative;width:auto;min-height:40px;margin-block:7px;padding:8px 24px;border-color:#444;background:transparent;color:#cfcfcf;font-size:13px}
+.primary.next:after,.undo:after{content:"";position:absolute;inset:-4px -10px}
+.primary.next:hover:not(:disabled),.primary.next:active:not(:disabled){background:#161616;color:#fff;border-color:#777;filter:none}
+.undo{position:relative;min-width:76px;min-height:40px;padding:8px 14px;font-size:13px;letter-spacing:.3px;color:#d2d2d2}
+@media(max-height:570px){.primary.next{min-height:38px;margin-block:4px}.primary.next:after{inset:-3px -10px}.undo{min-height:32px;padding-block:4px}.undo:after{inset:-6px -10px}}
+
+/* Lets the phone prepare the deck on its graphics chip so the shuffle and the draw stay smooth. */
+.deck-card{will-change:transform,opacity;backface-visibility:hidden}
+
+/* Owner refinement: the game opens on a black card with its name. Tap it to reach setup. */
+/* The access code, asked the first time the game is opened on a phone. The six boxes with dots (as in Join a game) stand in the
+   very middle of the screen, the name of the game large and centred above them. Until the code is typed, nothing else shows. */
+.lock-view{display:none;position:fixed;z-index:5;left:0;right:0;top:0;height:var(--lock-h,100vh);background:#000;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html.locked #app>.lock-view{display:flex!important}
+html.locked #app>:not(.lock-view){display:none!important}
+.lock-box{position:relative}
+/* The icon (two cards) stands above the name. */
+.lock-brand{position:absolute;left:50%;bottom:calc(100% + 80px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:26px}
+.lock-icon{width:84px;height:84px;color:#fff}
+.lock-mark{margin:0;white-space:nowrap;font:400 54px/1 var(--serif);letter-spacing:-1.4px;color:#fff}
+.lock-view .lock-row{gap:8px;margin:0}
+.lock-row .code-box{width:50px;height:62px;font-size:30px;border-radius:11px}
+.lock-row.wrong{animation:lock-no .32s ease}
+@keyframes lock-no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lock-error{position:absolute;left:0;right:0;top:calc(100% + 16px);margin:0}
+.cover-view{display:none;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+#app.covering>.cover-view{display:flex}
+#app.covering>:not(.cover-view){display:none!important}
+.cover-card{position:relative;width:min(58vw,236px);aspect-ratio:148/210;border:1px solid #747474;border-radius:16px;background:linear-gradient(145deg,#1c1c1c,#090909 75%);box-shadow:0 14px 40px #000c;display:flex;align-items:center;justify-content:center;padding:0;will-change:transform,opacity;backface-visibility:hidden;animation:cover-in 1.1s cubic-bezier(.2,.65,.3,1) both}
+.cover-card:before{content:"";position:absolute;inset:13px;border:1px solid #454545;border-radius:8px}
+.cover-card span{font:400 clamp(34px,10.5vw,42px)/1.12 var(--serif);text-align:center;color:#e6e6e6;letter-spacing:-.6px}
+.cover-card em{font-size:1.22em}
+.cover-card:hover:not(:disabled){filter:none}
+.cover-hint{letter-spacing:.4px;animation:cover-in .9s 1.3s ease both}
+@keyframes cover-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cover-card,.cover-hint{animation:none}}
+
+/* Eleven categories: four tidy rows, the last two centred. */
+.categories{grid-template-columns:repeat(6,1fr)}
+.category-choice{grid-column:span 2;min-height:56px;font-size:18px}
+.category-choice:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+@media(max-height:700px){.category-choice{min-height:46px;font-size:16.5px}}
+
+/* Up to six players, and twelve categories kept compact so setup stays on one screen where it can. */
+.segmented button{min-width:33px}
+.section-line{flex-wrap:wrap}
+.category-choice{min-height:48px;font-size:17px;line-height:1.1}
+@media(max-height:700px){.category-choice{min-height:42px;font-size:16px}}
+
+/* Owner refinement: category cards are black with a clear stroke, and only the chosen ones turn white. Main buttons turn white when pressed. */
+.category-choice{background:#000;border-color:#6e6e6e}
+.category-choice[aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.primary.next:active:not(:disabled){background:#fff;color:#000;border-color:#fff;filter:none}
+.primary.pressed{background:#fff!important;color:#000!important;border-color:#fff!important;filter:none!important;opacity:1!important}
+/* On a touch screen a button must not stay white after the finger lifts. */
+@media(hover:none){.primary:hover:not(:active):not(.pressed){background:#111;color:var(--white);border-color:#555}.primary.next:hover:not(:active):not(.pressed){background:transparent;color:#cfcfcf;border-color:#444}}
+
+/* Pass and Go a little deeper sit side by side under the main button. */
+.footer-links{display:flex;align-items:center;justify-content:center;gap:22px;max-width:100%}
+.footer-links .pass{white-space:nowrap}
+@media(max-width:340px){.footer-links{gap:12px}}
+
+/* Playing on several phones: the code is one box per digit, large and legible. */
+.code-row{display:flex;justify-content:center;gap:12px;margin:20px 0 14px}
+.code-row.checking{opacity:.55}
+.code-box,input.code-box{display:flex;align-items:center;justify-content:center;width:58px;height:70px;padding:0;border:1px solid #6e6e6e;border-radius:12px;background:#000;color:#fff;font:400 34px/1 var(--serif);text-align:center;caret-color:#fff;font-variant-numeric:tabular-nums}
+input.code-box::placeholder{color:#4c4c4c}
+input.code-box:hover{border-color:#999}
+input.code-box:focus{border-color:#fff;outline:none}
+.sheet p.share-status{margin:0 0 18px;text-align:center;color:#eee}
+.sheet.top{inset:0 0 auto;border:1px solid #353535;border-top:0;border-radius:0 0 26px 26px;padding:max(18px,env(safe-area-inset-top)) 24px 22px}
+.sheet .categories{margin:6px 0 4px}
+#setup-footer .footer-links{gap:16px}
+#join{font-size:12px;min-height:27px;padding:5px 0;color:#d2d2d2}
+#leave{display:none}
+#app.following #primary,#app.following #game-footer .footer-links{display:none}
+#app.following #leave{display:inline-flex;align-items:center;min-height:44px;padding-inline:14px}
+#app.following #menu-button{visibility:hidden}
+#app.following #timer{pointer-events:none}
+
+/* Join a game is easy to find on setup. */
+#join{font-size:13px;color:var(--white)}
+
+/* Owner refinement: setup is one page. Begin follows the last choice. Nothing sits on top of the list. */
+.setup-view{display:flex;flex-direction:column;padding-bottom:0}
+.setup-view form{flex:1 0 auto;min-height:0}
+#setup-footer{flex:none;padding:22px 0 calc(16px + env(safe-area-inset-bottom))}
+/* The page runs to the bottom edge of the glass. When it scrolls, it dissolves softly at both edges instead of being sliced. */
+.setup-view{margin-bottom:calc(-1 * env(safe-area-inset-bottom));--fade:12px;--fade-end:calc(12px + env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade-end)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade-end)),transparent 100%)}
+@media(max-height:700px){.setup-view{--fade:4px}}
+/* Headlines inside a sheet. */
+.sheet h3{font:400 21px/1.25 var(--serif);margin:20px 0 6px}
+.sheet h3+p.copy{margin-top:0}
+.more-options{scroll-margin-block:16px calc(28px + env(safe-area-inset-bottom))}
+
+/* Owner refinement: the Guess my answer line is bold, in the lettering of the Pass link, centred between the question and the controls. */
+.game-view{position:relative}
+.guess-label{position:absolute;left:25px;right:25px;top:0;margin:0;transform:translateY(-50%);font:700 12px/1.4 var(--sans);color:var(--muted);text-align:center;overflow-wrap:anywhere;pointer-events:none}
+
+/* Owner refinement: New game leads the menu and stands out. */
+.menu-action.menu-new{justify-content:center;min-height:52px;margin:6px 0 10px;border:0;border-radius:30px;background:var(--white);color:#000;font-size:16px;letter-spacing:.2px}
+.menu-action.menu-new:hover{background:#fff}
+
+/* Owner refinement: setup is two calm pages. The cards page is a list, each kind with a short explanation beside it. */
+.setup-step{display:flex;flex-direction:column;gap:20px}
+.intro .section-line{margin:9px 0 0;align-items:baseline}
+.intro .section-line p{margin:0}
+.categories.list{display:flex;flex-direction:column;gap:8px}
+.categories.list .category-choice{grid-column:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:8px 16px;text-align:left}
+.categories.list .row-name{font:400 19px/1.2 var(--serif);white-space:nowrap;display:inline-flex;align-items:center}
+.categories.list .row-about{font:400 12.5px/1.3 var(--sans);color:var(--muted);text-align:right}
+.categories.list .category-choice[aria-pressed=true] .row-about{color:#4a4a4a}
+
+/* Owner refinement: every row carries a small card icon. A tap on it shows a sample card of that kind. */
+.categories.list .category-choice{padding-right:6px;gap:8px}
+.categories.list .row-about{flex:1}
+.row-sample{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:44px;margin:-6px 0;color:#a8a8a8}
+.row-sample svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.categories.list .category-choice[aria-pressed=true] .row-sample{color:#333}
+.sample-card{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:190px;margin:6px 0 14px;padding:22px 22px 26px;border:1px solid #6e6e6e;border-radius:16px;background:#000}
+.sample-example{margin:0;font:italic 400 15px/1.2 var(--serif);color:#b9b9b9;text-align:center}
+.sample-kind{margin:0;font:400 12px/1.3 var(--sans);color:var(--muted);text-align:center}
+.sample-text{margin:0;font:400 23px/1.28 var(--serif);letter-spacing:-.2px;color:var(--white);text-align:center;text-wrap:balance}
+.sample-text.small{font:400 14px/1.5 var(--sans);color:#ddd;letter-spacing:0}
+.sample-board{align-self:center;width:96px;height:96px;fill:none;stroke:var(--white);stroke-width:1.4;stroke-linecap:round}
+#to-players{min-height:36px}
+
+/* Owner refinement: page one of setup spreads its parts over the whole height, with air between them. */
+.setup-view form>.setup-step{flex:1 0 auto}
+#step-players{justify-content:space-evenly;gap:28px}
+
+/* Classic games: tic tac toe, four in a row, dots and boxes, memory pairs and sticks, for two players. Same header, turn line and footer as the card screen. */
+.classic-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.classic-stage{flex:1;min-height:0;min-width:0;margin-inline:-13px;padding-block:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.classic-board{flex:none;display:flex;align-items:center;justify-content:center}
+.classic-board button,.cg-demo button{border:0;border-radius:0;background:none;padding:0;color:inherit}
+.classic-board button:hover:not(:disabled){filter:none}
+.classic-caption{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 5px;min-height:18px;max-width:100%;margin-top:12px;padding-inline:12px;text-align:center;overflow-wrap:anywhere}
+.classic-score{overflow-wrap:anywhere}
+.classic-score{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:100%;font-family:var(--sans)}
+.cg-score-word{font-size:12px;line-height:1.2;color:var(--muted)}
+.cg-scorebar{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid #6e6e6e;border-radius:6px;overflow:hidden}
+.cg-team{flex:1 1 0;min-width:84px;max-width:128px;padding:0 12px;background:#141414;color:var(--white);font-size:12px;font-weight:600;letter-spacing:.09em;line-height:32px;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-tally{flex:none;padding:0 13px;background:var(--white);color:#000;font-size:16px;font-weight:700;line-height:32px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-who{display:inline-flex;align-items:center;gap:5px}
+.cg-who .cg-mark{width:12px;height:12px;stroke-width:1.2px}
+#classic-primary.resting{visibility:hidden}
+#classic-footer .pass{min-width:44px;min-height:40px}
+.cg-mark,.cg-glyph{display:block;fill:none;stroke:currentColor;stroke-width:1.5px;overflow:visible}
+.cg-mark{width:100%;height:100%}
+.cg-mark.full{fill:currentColor}
+.cg-mark *,.cg-glyph *,.cg-strike *{vector-effect:non-scaling-stroke}
+.cg-new{animation:cg-in .24s ease both}
+@keyframes cg-in{from{opacity:0}}
+/* Tic tac toe */
+.cg-ttt{position:relative;display:grid;grid-template-columns:repeat(3,var(--cell));grid-auto-rows:var(--cell)}
+.cg-ttt button{border-right:1px solid #6e6e6e;border-bottom:1px solid #6e6e6e}
+.cg-ttt button:nth-child(3n){border-right:0}
+.cg-ttt button:nth-child(n+7){border-bottom:0}
+.cg-ttt.won button:not(.win) .cg-mark{opacity:.3}
+.cg-strike{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--white);stroke-width:1.5px}
+/* Four in a row */
+.cg-four{position:relative;display:flex;padding:4px;border:1px solid #6e6e6e;border-radius:14px;overflow:hidden}
+.cg-four .cg-strike{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);stroke:#fff;stroke-width:2px;mix-blend-mode:difference}
+.cg-four button{display:flex;flex-direction:column}
+.cg-slot{display:flex;align-items:center;justify-content:center;width:var(--cell);height:var(--cell)}
+.cg-slot:before{content:"";width:4px;height:4px;border-radius:50%;background:#4a4a4a}
+.cg-slot.p0:before,.cg-slot.p1:before{width:76%;height:76%}
+.cg-slot.p0:before{background:var(--white)}
+.cg-slot.p1:before{background:none;border:1.5px solid var(--white)}
+.cg-four.won .cg-slot.p0:not(.win):before,.cg-four.won .cg-slot.p1:not(.win):before{opacity:.28}
+.cg-slot.cg-fall:before{animation:cg-fall .26s cubic-bezier(.45,0,.9,.55) both}
+@keyframes cg-fall{from{transform:translateY(var(--from))}}
+/* Dots and boxes */
+.cg-dots{position:relative;flex:none}
+.cg-dots svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cg-dots line{stroke:#2c2c2c;stroke-width:1px}
+.cg-dots line.on{stroke:var(--white);stroke-width:1.5px}
+.cg-dots circle{fill:var(--white)}
+.cg-dots button{position:absolute}
+.cg-box{position:absolute;display:flex;align-items:center;justify-content:center;font:400 var(--letter)/1 var(--serif);pointer-events:none}
+/* Memory pairs */
+.cg-mem{display:grid;grid-template-columns:repeat(var(--across,4),var(--w));grid-auto-rows:var(--h);gap:var(--gap)}
+.cg-mem button{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #6e6e6e;border-radius:9px;background:#000}
+.cg-mem button:before{content:"";position:absolute;inset:5px;border:1px solid #323232;border-radius:5px}
+.cg-mem button.up:before,.cg-mem button.kept:before{display:none}
+.cg-mem button.up{border-color:var(--white)}
+.cg-mem button.kept{border-color:#323232;color:#6e6e6e}
+.cg-mem button.cg-new{animation:none}
+.cg-mem button.up.cg-new .cg-glyph{animation:cg-in .24s ease both}
+.cg-mem button.kept.cg-new{animation:cg-keep .9s ease both}
+@keyframes cg-keep{from,55%{color:var(--white);border-color:var(--white)}}
+.cg-glyph{width:52%;max-width:38px;aspect-ratio:1}
+/* Sticks */
+.cg-battle{display:flex;flex-direction:column;align-items:center}
+.cg-sea-name{margin:0 0 6px;font-size:12px;line-height:1.3;color:var(--muted);text-align:center}
+.cg-sea+.cg-sea-name{margin-top:12px}
+.cg-own-battle #classic-caption,.cg-own-battle .timer-area{display:none}
+.cg-battle-row{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;margin-top:12px}
+.cg-battle-mine{flex:none;display:flex;flex-direction:column;align-items:center}
+.cg-battle-side{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:var(--sans)}
+.cg-battle-side .cg-left{margin-bottom:8px;font-size:14px;line-height:1.3;color:var(--white);white-space:nowrap}
+.cg-battle-side .cg-team{min-width:64px;padding:0 9px;font-size:11px;line-height:30px}
+.cg-battle-side .cg-tally{padding:0 10px;font-size:15px;line-height:30px}
+.cg-sea{display:grid;grid-template-columns:repeat(var(--n),var(--cell));grid-auto-rows:var(--cell);border-top:1px solid #4a4a4a;border-left:1px solid #4a4a4a}
+.cg-sea>*{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a;box-sizing:border-box}
+.classic-board .cg-sea button,.cg-demo .cg-sea button{border-right:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a}
+.cg-sea .miss .cg-mark{width:74%;height:74%;color:#c4c4c4}
+.cg-sea .hit .cg-mark,.cg-sea .sunk .cg-mark{width:52%;height:52%}
+.cg-sea .sunk{background:var(--white);color:#000}
+.cg-demo .cg-sea .hit .cg-mark{width:74%;height:74%}
+.cg-demo .cg-sea .miss .cg-mark{width:88%;height:88%;color:#e0e0e0}
+.cg-sea .picked{box-shadow:inset 0 0 0 2px var(--white)}
+.cg-sea .picked:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--white)}
+.cg-ship{display:block;width:100%;height:100%;fill:currentColor}
+.cg-sea .ship{color:#9a9a9a}
+.cg-sea.mine .ship,.cg-demo .cg-sea .ship{color:var(--white)}
+.cg-sea.mine .hit{background:var(--white);color:#000}
+.cg-sea.mine .sunk{background:var(--white);color:#000}
+.cg-sea.mine .miss .cg-mark{width:84%;height:84%}
+.cg-sea.mine .cg-mark{width:64%;height:64%}
+.cg-sticks{display:flex;flex-direction:column;align-items:center}
+.cg-row{display:flex}
+.cg-sticks button{position:relative;width:var(--w);height:var(--h)}
+.cg-sticks button:before{content:"";position:absolute;left:calc(50% - 1px);top:15%;bottom:15%;width:2px;border-radius:1px;background:var(--white);transition:transform .16s ease}
+.cg-sticks button.gone:before{background:#2a2a2a}
+.cg-sticks button.picked:before{transform:translateY(-10px)}
+.cg-demo .cg-sticks button.picked:before{animation:cg-lift .4s ease both}
+.cg-demo .cg-sticks button.just:before{animation:cg-taken .7s ease both}
+@keyframes cg-lift{from{transform:none}to{transform:translateY(-12px)}}
+@keyframes cg-taken{from{transform:translateY(-12px);background:var(--white)}to{transform:none;background:#2a2a2a}}
+@media(prefers-reduced-motion:reduce){.cg-new,.cg-slot.cg-fall:before,.cg-mem button.up.cg-new .cg-glyph,.cg-mem button.kept.cg-new{animation:none}}
+/* Two phones: the phone that joined has no list of games, and the sheet with the code asks which player holds this phone. */
+#app.following #classic-others{display:none}
+.cg-me button{min-width:0;height:38px;padding:0 15px}
+/* The rules pop up: a small board that plays a short game by itself, and one quiet line that says who moved. Not for tapping. */
+.cg-demo{display:flex;align-items:center;justify-content:center;margin:6px 0 0;pointer-events:none;overflow:hidden}
+.cg-demo-line{display:flex;align-items:center;justify-content:center;min-height:42px;margin:8px 0 6px;text-align:center;font-size:14px;line-height:1.45;color:#ddd;text-wrap:balance}
+.cg-goal{margin:2px 0 10px;font-size:16px;line-height:1.4;color:var(--white)}
+.cg-demo-line{display:block;min-height:48px;line-height:1.7}
+.cg-demo-line .cg-mover{display:inline-block;padding:0 8px;border-radius:11px;background:var(--white);color:#000;font-weight:600;line-height:1.55;white-space:nowrap}
+.cg-demo-line .cg-other{white-space:nowrap}
+@media(max-height:600px){.cg-goal{font-size:14px;margin:0 0 4px}.cg-demo-line{min-height:42px;font-size:13px;line-height:1.55;margin:4px 0 2px}.cg-demo~p.copy{font-size:13px;line-height:1.45;margin-bottom:8px}}
+
+/* Tennis: the court has the whole screen under the name of the app. Under it, a slider moves the paddle. */
+.classic-view.ball>.game-view,.classic-view.ball>#classic-footer{display:none}
+.ball-stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px;touch-action:none;-webkit-user-select:none;user-select:none}
+.ball-court{position:relative;flex:1;min-height:0}
+.ball-court canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ball-slider{position:relative;flex:none;height:50px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ball-slider:focus-visible{outline:0}
+.ball-track{position:absolute;left:26px;right:26px;top:50%;height:1px;background:#6e6e6e}
+.ball-track:before,.ball-track:after{content:"";position:absolute;top:-8px;width:1px;height:17px;background:#6e6e6e}
+.ball-track:before{left:0}.ball-track:after{right:0}
+.ball-knob{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;pointer-events:none}
+.ball-slider.held .ball-knob{box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.ball-over{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ball-over p{font:400 25px/1.2 var(--serif);letter-spacing:-.4px;text-align:center;padding-inline:24px;overflow-wrap:anywhere}
+/* Before a game of Tennis: who plays, and the ball speed as four buttons side by side. */
+.ball-setup h3{margin:14px 0 8px}
+.ball-setup .categories.list .category-choice{justify-content:center;padding:8px 16px;font:400 19px/1.2 var(--serif);text-align:center}
+.ball-setup .ball-speeds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ball-setup .ball-speeds .category-choice{grid-column:auto;width:auto;min-height:50px;padding:8px 0;font:400 21px/1 var(--serif)}
+.ball-setup .ball-note{margin:8px 0 0}
+.ball-setup .primary{margin:22px auto 0}
+/* A phone that has joined a game of Tennis keeps the menu, for the way out. */
+#app.following:has(#classic-view.ball:not([hidden])) #menu-button{visibility:visible}
+/* Under the slider, at its left end and out of the thumb's way: the word speed in very small letters, then 1 to 4, small and close together.
+   The speed in use is a white circle with a black number. */
+/* The row takes no room of its own on an iPhone: it sits in the empty band at the very bottom of the screen, so the court and the slider stay exactly where they were. */
+.ball-speed{flex:none;position:relative;top:4px;display:flex;align-items:center;justify-content:flex-start;gap:0;height:30px;padding:0 0 0 26px;margin-bottom:calc(-1 * min(30px, var(--safe-bottom, env(safe-area-inset-bottom, 0px))))}
+.ball-speed:before{content:"speed";margin-right:7px;font:400 10px/1 var(--sans);letter-spacing:.04em;color:var(--muted)}
+.ball-speed button{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;width:26px;height:30px;border:0;background:none;padding:0;font:500 12px/1 var(--sans);color:var(--white)}
+.ball-speed button[data-speed]:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:transparent;z-index:-1}
+/* At the right end of the same band: Start over. */
+.ball-speed .ball-restart{margin-left:auto;width:auto;padding:0 26px 0 14px;white-space:nowrap}
+.ball-speed button[aria-pressed=true]{color:#000}
+.ball-speed button[aria-pressed=true]:before{background:#fff}
+.ball-speed button:hover:not(:disabled){filter:none}
+/* Air hockey: the table has the whole screen under the name of the app, down to the bottom. */
+.puck-stage{padding-bottom:10px}
+/* The band under the table, as under the Tennis slider: at the left what wins the game, at the right Start over. It lies in the empty band at the bottom of the screen and takes no room from the table. */
+.puck-foot{top:14px}
+.puck-foot:before{content:"first to 7"}
+/* A notice never takes a touch away from what lies under it, such as a mallet's half of the table. */
+.toast{pointer-events:none}
+/* Mystery for two: a list of cases, who holds the phone, then clues as cards and a question with four answers. */
+.mystery-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.m-setup{-webkit-mask-image:none;mask-image:none;margin-bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.m-setup .intro{margin-bottom:26px;flex:none}
+.m-setup .categories{flex:none}
+.m-setup .categories.list .category-choice{padding-right:16px;gap:14px}
+.m-view{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 28px 0}
+.m-middle{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.m-card{min-height:250px;margin:0}
+.m-lines{margin:0;font:400 21px/1.42 var(--serif);letter-spacing:-.2px;text-align:center;text-wrap:balance}
+.m-lines.long{font-size:19px;line-height:1.4}
+.m-lines.longest{font-size:16.5px;line-height:1.45}
+.m-log{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:4px 4px 0;font:400 20px/1.3 var(--serif);letter-spacing:-.2px;text-align:left}
+.m-log b{font-weight:400;color:#b9b9b9;font-variant-numeric:tabular-nums}
+.m-count{text-align:center;margin:0}
+.m-q{margin:0 0 6px;font:400 30px/1.22 var(--serif);letter-spacing:-.4px;text-align:center;text-wrap:balance}
+.m-hint{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.45;text-align:center;text-wrap:balance}
+.m-hint.wrong{color:var(--white)}
+.m-view .categories.list .m-row{justify-content:center;padding:8px 16px;font:400 19px/1.2 var(--serif);text-align:center}
+/* Brain gym: a game for one. Sticks and coins you drag with a finger, on the same black page as the rest. */
+.brain-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.bg-home{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:14px 28px 30px}
+.bg-home .intro{margin-bottom:26px}
+.bg-home .categories.list .category-choice{padding-right:16px;gap:14px}
+.bg-note{margin:18px 4px 0;color:var(--muted);font-size:13px;line-height:1.5;text-align:center;text-wrap:balance}
+.bg-view{flex:1;min-height:0;display:flex;flex-direction:column;padding:15px 25px 0}
+.bg-middle{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.bg-q{margin:0;font:400 clamp(21px,6.2vw,26px)/1.22 var(--serif);letter-spacing:-.4px;text-align:center;text-wrap:balance}
+.bg-goal{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:12px}
+.bg-goal svg{flex:none}.bg-goal circle{fill:none;stroke:#8a8a8a;stroke-width:6}
+.bg-board{position:relative;flex:1;min-height:96px}
+.bg-board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bg-middle.over{overflow:hidden auto;scrollbar-width:none}
+/* A puzzle with nothing to look at: the words stand in the middle of the page. */
+.bg-middle.plain{justify-content:center;padding-bottom:8vh}
+.bg-middle.plain.over{justify-content:flex-start;padding-bottom:0}
+.bg-view.snug .turn-info{min-height:0}.bg-view.snug .turn-info .quiet{display:none}
+.bg-view.snug .bg-middle{gap:7px;padding-top:6px}.bg-view.snug .bg-board{min-height:66px}
+.bg-view.snug .bg-q,.bg-view.snug .bg-q.bg-won{font-size:20px}.bg-view.snug .bg-options .bg-option{min-height:44px;font-size:21px}
+.bg-view.snug .bg-card.sample-card{padding:10px 14px 12px;gap:5px}.bg-view.snug .bg-card .sample-text{font-size:16.5px}.bg-view.snug .bg-card .quiet{font-size:12px;line-height:1.35}
+.bg-status{min-height:20px;margin:0;text-align:center;font-size:13px;white-space:pre-wrap}
+.bg-extra:empty{display:none}
+.bg-piece{cursor:grab}.bg-piece.held{cursor:grabbing}
+.bg-stick .bg-wood{stroke:var(--white);stroke-width:6;stroke-linecap:round}
+.bg-stick circle{fill:var(--white)}
+.bg-stick .bg-hit{stroke:#000;stroke-opacity:0;stroke-width:30;stroke-linecap:round}
+.bg-stick.dim .bg-wood{stroke:#7a7a7a}.bg-stick.dim circle{fill:#7a7a7a}
+.bg-stick.off{opacity:.38}
+.bg-stick.held .bg-wood,.bg-stick.glow .bg-wood{filter:drop-shadow(0 0 5px #fff)}
+.bg-stick.glow{animation:bg-pulse 1.1s ease-in-out infinite}
+.bg-coin .rim{fill:#000;stroke:var(--white);stroke-width:1.6}
+.bg-coin .in{fill:none;stroke:#5c5c5c;stroke-width:1}
+.bg-coin.held .rim,.bg-coin.glow .rim,.bg-coin.top .rim{stroke-width:2.4;filter:drop-shadow(0 0 5px #fffa)}
+.bg-coin.glow{animation:bg-pulse 1.1s ease-in-out infinite}
+.bg-ghost{fill:none;stroke:#5a5a5a;stroke-width:1.4;stroke-dasharray:4 5}
+@keyframes bg-pulse{50%{opacity:.35}}
+.bg-lines line{stroke:var(--white);stroke-width:1.6;stroke-linecap:round}
+.bg-cubes polygon{stroke:var(--white);stroke-width:1.4;stroke-linejoin:round}
+.bg-cubes .top{fill:#2e2e2e}.bg-cubes .left{fill:#161616}.bg-cubes .right{fill:#000}
+.bg-glasses polyline{fill:none;stroke:var(--white);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg-glasses .water{fill:#bdbdbd}
+.bg-glasses .mark polyline{stroke-width:2.8;filter:drop-shadow(0 0 4px #fffa)}
+.bg-dot{fill:var(--white)}
+.bg-pen{fill:none;stroke:#bdbdbd;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bg-draw 2.4s ease-in-out .2s forwards}
+@keyframes bg-draw{to{stroke-dashoffset:0}}
+.bg-in{animation:bg-in .5s ease-out}
+@keyframes bg-in{from{opacity:0}}
+.bg-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bg-options .bg-option{grid-column:auto;min-height:54px;padding:6px 2px;font:400 23px/1 var(--serif);text-align:center}
+.bg-hint{margin:0;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:#0c0c0c;font-size:14px;line-height:1.45;color:#ddd;text-align:center;text-wrap:balance}
+.bg-hint b{font-weight:400;color:var(--muted)}
+.bg-card.sample-card{min-height:0;margin:0;padding:15px 18px 17px;gap:8px;animation:bg-in .45s ease-out .2s both}
+.bg-card .sample-text{font-size:clamp(17px,4.9vw,20px);line-height:1.3}
+.bg-card .quiet{text-align:center;font-size:12.5px;text-wrap:balance}
+@media(max-height:720px){.bg-q,.bg-q.bg-won{font-size:21px}.bg-middle{gap:7px;padding-top:6px}.bg-card.sample-card{padding:10px 14px 12px;gap:5px}.bg-card .sample-text{font-size:16.5px}.bg-card .quiet{font-size:12px;line-height:1.35}.bg-options .bg-option{min-height:46px}}
+/* Solved: the word with a tick that draws itself, the pieces light up in a wave, one line of praise. */
+.bg-q.bg-won{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(25px,7.4vw,31px);animation:bg-rise .45s ease-out both}
+/* The overview of a level, in the pop up: one number per puzzle. */
+.bg-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 4px}
+.bg-num{height:50px;border:1px solid var(--line);border-radius:10px;background:#080808;color:var(--white);font:400 20px/1 var(--serif)}
+.bg-num.seen{color:#8a8a8a;border-color:#2a2a2a}
+.bg-num.mine{background:var(--white);border-color:var(--white);color:#000}
+.bg-num.here{outline:1px solid #bdbdbd;outline-offset:3px}
+.bg-tick{flex:none;width:.9em;height:.9em;fill:none;stroke:var(--white);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bg-tick path{stroke-dasharray:1;stroke-dashoffset:1;animation:bg-draw .45s ease-out .3s forwards}
+@keyframes bg-rise{from{opacity:0;transform:translateY(8px)}}
+.bg-status.bg-cheer{font-size:14px;color:#dcdcdc;animation:bg-rise .45s ease-out .25s both}
+.bg-board.won .bg-stick:not(.off) .bg-wood{animation:bg-ring .62s ease-out var(--d,0ms) both}
+.bg-board.won .bg-stick:not(.off) circle{stroke:var(--white);animation:bg-ring-dot .62s ease-out var(--d,0ms) both}
+.bg-board.won .bg-coin .rim{animation:bg-ring-coin .62s ease-out var(--d,0ms) both}
+.bg-board.won .bg-lines line,.bg-board.won .bg-cubes polygon{animation:bg-ring-line .7s ease-out both}
+@keyframes bg-ring{35%{stroke-width:11}}
+@keyframes bg-ring-dot{0%,100%{stroke-width:0}35%{stroke-width:5}}
+@keyframes bg-ring-coin{35%{stroke-width:5.5}}
+@keyframes bg-ring-line{35%{stroke-width:3.4}}
+@media(prefers-reduced-motion:reduce){.bg-stick.glow,.bg-coin.glow{animation:none}.bg-pen{animation-duration:.01s}.bg-board.won *{animation:none!important}}
+
+/* The arcade games for one player (Alien rows, Star swarm, Brick wall, City shield). The same screen as Tennis: the game above,
+   the slider under it, and in the bottom band the word level with 1 to 4 at the left and Start over at the right. */
+.arc-levels:before{content:"level"}
+.ball-speed button[data-level]:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:transparent;z-index:-1}
+.ball-speed button[data-level][aria-pressed=true]:before{background:#fff}
+/* City shield has no slider: a Fire button sits at the bottom right, big enough for a thumb. */
+.arc-fire{flex:none;height:84px;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;touch-action:none}
+.arc-fire button{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--white);background:none;color:var(--white);font:400 16px/1 var(--serif);touch-action:none;-webkit-user-select:none;user-select:none}
+.arc-fire button.held{background:var(--white);color:#000}
+.arc-stage canvas{touch-action:none}
+/* Game over lies over the whole game, dimmed behind it. */
+.arc-over{top:0;bottom:0;gap:10px;background:rgba(0,0,0,.72)}
+.arc-over .arc-big{font:400 30px/1.2 var(--serif);letter-spacing:-.4px;text-align:center}
+.arc-over .arc-small{font:400 15px/1.4 var(--sans);color:var(--muted);text-align:center}
+.arc-over button{margin-top:10px}
+/* In the list of Classic games: "1 player" in small letters beside the name. */
+.solo-note{font:400 12.5px/1.3 var(--sans);color:var(--muted)}
+/* The start screen of an arcade game: name, how to play and the points, Play. A tap anywhere starts. */
+.arc-intro{background:rgba(0,0,0,.9);gap:12px;padding:0 26px;cursor:pointer}
+.arc-intro .arc-how{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:9px;max-width:300px}
+.arc-intro .arc-how li{font:400 15px/1.4 var(--sans);color:#d6d6d6;text-align:center}
+/* The arcade game's name in the header, in place of the words Between Us: blocky lettering, as tall as the capitals of the wordmark. */
+.wordmark .arc-title{display:block;height:17px;width:auto;max-width:calc(100vw - 130px);color:var(--white)}
+/* The logo: lowercase, with "us" in italic script, the same as on the cover card. */
+.wordmark em,.lock-mark em{font-style:italic;font-size:1.22em;line-height:0}
+
+/* Against the computer: its level, 1 to 3, beside the name of the game. The level in use is the white circle, as in the arcade games. */
+.cg-nameline{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+.cg-nameline #classic-name{margin-top:0}
+.cg-level{display:flex;align-items:center;height:28px;margin:-4px 0}
+.cg-level:before{content:"level";margin-right:4px;font:400 10px/1 var(--sans);letter-spacing:.04em;color:var(--muted)}
+.cg-level button{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;background:none;padding:0;font:500 12px/1 var(--sans);color:var(--white)}
+.cg-level button:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:transparent;z-index:-1}
+.cg-level button[aria-pressed=true]{color:#000}
+.cg-level button[aria-pressed=true]:before{background:#fff}
+.cg-level button:hover:not(:disabled){filter:none}
+.ball-setup .ball-speeds.cg-levels{grid-template-columns:repeat(3,1fr)}
+/* The two names in the score bar stay the same width, as wide as the longer name needs (such as Computer). */
+.cg-scorebar{display:inline-grid;grid-template-columns:1fr auto 1fr}
+.cg-battle-side .cg-team{padding:0 6px;letter-spacing:.07em}

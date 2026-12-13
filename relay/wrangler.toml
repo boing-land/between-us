@@ -1,0 +1,24 @@
+# Between Us relay. Local testing only until the routes below are switched on by hand.
+name = "between-us-relay"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+workers_dev = false
+preview_urls = false
+
+# Where the relay answers: put it on the address of your copy of the app, at .../sync.php, for example
+# routes = [ { pattern = "example.com/between-us/sync.php*", zone_name = "example.com" } ]
+routes = [ { pattern = "preview.boing.land/between-us/try/sync.php*", zone_name = "boing.land" }, { pattern = "boing.land/between-us/try/sync.php*", zone_name = "boing.land" } ]
+
+# No logs of what passes through: the relay keeps no record of requests.
+[observability]
+enabled = false
+
+# One room per code, in a SQLite-backed Durable Object (works on the free plan).
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
