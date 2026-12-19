@@ -4,7 +4,7 @@
 
 <p align="center"><b>Questions, mysteries and games. Across the table, across the world, or against the computer.</b></p>
 
-<p align="center"><a href="https://boing.land/between-us/"><b>boing.land/between-us</b></a> · <a href="https://boing.land/between-us/try/">Play it now</a> · iPhone and Android</p>
+<p align="center"><a href="https://unfunded.ai/between-us/"><b>unfunded.ai/between-us</b></a> · <a href="https://unfunded.ai/between-us/try/">Play it now</a> · iPhone and Android</p>
 
 ---
 
@@ -12,7 +12,7 @@ A good evening needs something to talk about, and that is the part that runs out
 
 **Between Us turns the phone into the thing that gets you talking.** Pick the players and a kind of question. The phone shows a card. One of you reads it, the other answers out loud. Answers are spoken, never typed. Text a friend a code and play from anywhere.
 
-Nothing to install. Play it right now at [boing.land/between-us/try](https://boing.land/between-us/try/), and add it to your Home Screen.
+Nothing to install. Play it right now at [unfunded.ai/between-us/try](https://unfunded.ai/between-us/try/), and add it to your Home Screen.
 
 <table><tr><td align="center" width="25%"><img src="docs/games.webp" alt="Choose your game" width="200"><br><sub>Choose your game</sub></td><td align="center" width="25%"><img src="docs/cases.webp" alt="Mystery for two" width="200"><br><sub>Mystery for two</sub></td><td align="center" width="25%"><img src="docs/tennis.webp" alt="Tennis" width="200"><br><sub>Tennis against the computer</sub></td></tr></table>
 
@@ -36,6 +36,6 @@ No account, no ads, no tracking, no subscription. When two phones share a game, 
 
 ---
 
-<p align="center"><a href="https://boing.land/between-us/"><b>boing.land/between-us</b></a> · <a href="https://boing.land/apps/">All the apps</a> · <a href="https://boing.land/journal/">Journal</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="https://unfunded.ai/between-us/"><b>unfunded.ai/between-us</b></a> · <a href="https://unfunded.ai/apps/">All the apps</a> · <a href="https://unfunded.ai/journal/">Journal</a> · <a href="LICENSE">License</a></p>
 
-<p align="center">Free for personal use (PolyForm Noncommercial 1.0.0): read it, change it, share it, just don't sell it.<br>Made at <a href="https://boing.land"><b>boing.land</b></a>. Real software by one person.</p>
+<p align="center">Free for personal use (PolyForm Noncommercial 1.0.0): read it, change it, share it, just don't sell it.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person.</p>
